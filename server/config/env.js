@@ -9,6 +9,10 @@ const env = {
   jwtSecret: process.env.JWT_SECRET || "",
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || "7d",
   clientUrl: process.env.CLIENT_URL || "http://localhost:5173",
+  corsOrigins: (process.env.CORS_ORIGINS || "")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean),
   openRouterApiKey: process.env.OPENROUTER_API_KEY || "",
   openAiApiKey: process.env.OPENAI_API_KEY || "",
   aiProvider: process.env.AI_PROVIDER || "auto",

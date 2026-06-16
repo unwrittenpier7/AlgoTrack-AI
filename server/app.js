@@ -12,31 +12,56 @@ const { env } = require("./config/env");
 
 const app = express();
 
-const isAllowedDevOrigin = (origin) => {
+const normalizeOrigin = (origin) => {
   try {
     const url = new URL(origin);
-    return url.protocol === "http:" || url.protocol === "https:"
-      ? url.hostname === "localhost" || url.hostname === "127.0.0.1"
-      : false;
+    return url.origin;
   } catch {
-    return false;
+    return String(origin || "").trim().replace(/\/$/, "");
   }
 };
+
+const allowedOrigins = new Set(
+  [env.clientUrl, ...env.corsOrigins]
+    .map(normalizeOrigin)
+    .filter(Boolean)
+);
 
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || origin === env.clientUrl) {
+      if (!origin) {
         callback(null, true);
         return;
       }
 
-      if (env.nodeEnv !== "production" && isAllowedDevOrigin(origin)) {
+      const requestOrigin = normalizeOrigin(origin);
+
+      if (allowedOrigins.has(requestOrigin)) {
         callback(null, true);
         return;
       }
 
-      callback(new Error(`CORS blocked for origin: ${origin}`));
+      if (env.nodeEnv !== "production") {
+        const isLocalhost = (() => {
+          try {
+            const url = new URL(origin);
+            return (
+              (url.protocol === "http:" || url.protocol === "https:") &&
+              (url.hostname === "localhost" || url.hostname === "127.0.0.1")
+            );
+          } catch {
+            return false;
+          }
+        })();
+
+        if (isLocalhost) {
+          callback(null, true);
+          return;
+        }
+      }
+
+      callback(new Error(`CORS blocked for origin: ${requestOrigin}`));
     },
     credentials: true,
   })
