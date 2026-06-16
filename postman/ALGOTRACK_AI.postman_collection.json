@@ -1,0 +1,201 @@
+{
+  "info": {
+    "name": "ALGOTRACK AI",
+    "_postman_id": "d3f8ae0d-54d2-4f7c-9c63-4f19d71418ff",
+    "description": "Postman collection for ALGOTRACK AI API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "leetcodeUsername",
+      "value": "neetcode"
+    }
+  ],
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ada Lovelace\",\n  \"email\": \"ada@example.com\",\n  \"password\": \"securePassword123\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/register"
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"ada@example.com\",\n  \"password\": \"securePassword123\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "Me",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/me"
+      }
+    },
+    {
+      "name": "Get Profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/profile"
+      }
+    },
+    {
+      "name": "Update Profile",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ada Lovelace\",\n  \"leetcode_username\": \"{{leetcodeUsername}}\"\n}"
+        },
+        "url": "{{baseUrl}}/profile"
+      }
+    },
+    {
+      "name": "LeetCode Profile",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/leetcode/{{leetcodeUsername}}"
+      }
+    },
+    {
+      "name": "Weak Topic Analysis",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/analysis/topics"
+      }
+    },
+    {
+      "name": "AI Study Plan",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"solvedProblems\": 180,\n  \"contestRating\": 1520,\n  \"weakTopics\": [\"Graphs\", \"DP\", \"Backtracking\"]\n}"
+        },
+        "url": "{{baseUrl}}/ai/study-plan"
+      }
+    },
+    {
+      "name": "AI Coach",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"solvedProblems\": 180,\n  \"contestRating\": 1520,\n  \"weakTopics\": [\"Graphs\", \"DP\", \"Backtracking\"],\n  \"easySolved\": 70,\n  \"mediumSolved\": 90,\n  \"hardSolved\": 20\n}"
+        },
+        "url": "{{baseUrl}}/ai/coach"
+      }
+    },
+    {
+      "name": "AI Explain Problem",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Number of Islands\",\n  \"topic\": \"Graphs\",\n  \"difficulty\": \"Medium\",\n  \"userProfile\": {\n    \"solvedProblems\": 180,\n    \"contestRating\": 1520,\n    \"weakTopics\": [\"Graphs\", \"DP\", \"Backtracking\"]\n  }\n}"
+        },
+        "url": "{{baseUrl}}/ai/explain-problem"
+      }
+    },
+    {
+      "name": "Recommendations",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/recommendations"
+      }
+    }
+  ]
+}
